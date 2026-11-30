@@ -13,6 +13,7 @@
   <button class="nav" data-view="tests">☑ <span>Test cases</span></button>
   <button class="nav" data-view="bugs">⚑ <span>Bug reports</span></button>
   <button class="nav" data-view="assistant">✧ <span>AI assistant</span></button>
+  <a class="nav" href="/automated-testing.html">◎ <span>Website scanner</span></a>
   <div class="sidebar-bottom"><div class="status-dot"></div><span>Local workspace</span><small>v0.1 starter</small></div>
 </aside>
 <main class="main">
@@ -27,6 +28,7 @@
     </div>
     <div class="two-col"><section class="panel"><div class="panel-head"><div><h3>Recent test cases</h3><p>Your latest testing activity</p></div><button class="text-btn" data-go="tests">View all →</button></div><div id="recent-tests" class="empty">No test cases yet. Add one to get started.</div></section>
     <section class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Common QA tasks</p></div></div><button class="action-card" data-go="tests"><span class="action-icon blue">＋</span><span><b>Create a test case</b><small>Record steps and expected results</small></span><span class="chevron">→</span></button><button class="action-card" data-go="bugs"><span class="action-icon red">⚑</span><span><b>Report a bug</b><small>Document an unexpected result</small></span><span class="chevron">→</span></button><button class="action-card" data-go="assistant"><span class="action-icon purple">✧</span><span><b>Ask AI assistant</b><small>Draft test scenarios or analyze a bug</small></span><span class="chevron">→</span></button></section></div>
+    <section class="panel" style="margin-top:20px"><div class="panel-head"><div><h3>Website testing history</h3><p id="scan-summary">Loading scan history…</p></div><a href="/automated-testing.html">New scan →</a></div><div id="scan-history" class="table-wrap"></div></section>
   </section>
   <section id="view-tests" class="view hidden">
     <div class="section-intro"><div><h2>Test cases</h2><p>Create and track manual test cases and their execution status.</p></div><button id="show-test-form" class="primary">＋ New test case</button></div>

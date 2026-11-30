@@ -1,0 +1,12 @@
+# TestWise AI 2.0 — local development upgrade
+
+Extract into a NEW folder. Keep your original ZIP and project. No database records, Git metadata or compiled target files are included. To retain old records, stop both applications and copy your original data folder into this new project, or use your existing DB configuration. Back up first.
+
+Open the folder containing pom.xml in VS Code. Run `mvn clean test` then `mvn spring-boot:run`. Open http://localhost:8080/ and choose Website scanner. If localhost does not resolve to IPv4, use http://127.0.0.1:8080/ for the dashboard; enter the exact localhost demo URL for scanning. Check authorization and run the demo first. Expected: two links, one 200 and one 404; one failed image; browser errors; spelling/grammar suggestions; missing alt/labels; horizontal overflow; optional field review. Results depend on browser and environment. Print / save PDF uses browser print dialog, not a server PDF library. AI button uses existing assistant, optional API or rule fallback. No automatic database insertion of findings.
+
+Public HTTP(S) URLs on standard ports are accepted after authorization confirmation and initial DNS checks. Link checks are same-origin, maximum 20, no redirects. Browser redirects and subresources are NOT network-isolated by these checks; DNS rebinding is not prevented. Do not expose this app publicly. Only scan trusted authorized targets in an isolated environment with network egress controls blocking private/internal networks; demo exception is local. No login, CAPTCHA bypass, crawling, form submission, load testing, or complete WCAG audit. Accessibility is basic DOM heuristics, not axe-core. Grammar uses local English LanguageTool, limited to 6000 characters. Form review is heuristic, not business-rule verification. Browser logs may include resource errors and warnings. Severity is provisional. PDF is print-to-PDF. Original scanner API now requires authorized string true in request. Cross-origin redirects are rejected after navigation. Browser and Maven dependencies must be available on your laptop.
+
+Build status: source reviewed, not Maven-compiled or browser-tested in the authoring environment (Maven unavailable). Run the commands above and report errors. Original project remains unchanged in uploaded ZIP.
+
+## Scan history
+New scans are saved in the existing database. Open Overview to see counts and saved reports. Previous JSON downloads are not imported automatically. Back up the existing data directory before upgrading.

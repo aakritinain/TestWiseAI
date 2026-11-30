@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TestWise AI Demo Website</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .large-box {
+            width: 1500px;
+            background: lightblue;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to Demo Website</h1>
+
+    <h2>Link Testing</h2>
+
+    <a href="/demo-test.html">Working Link</a>
+
+    <br><br>
+
+    <a href="/demo-missing-page-404.html">
+        Broken Link
+    </a>
+
+    <h2>Image Testing</h2>
+
+    <img src="/demo-missing-image.png">
+
+    <h2>Grammar and Spelling Testing</h2>
+
+    <p>This is a beautifull webiste.</p>
+
+    <p>She go to school every day.</p>
+
+    <h2>Form Testing</h2>
+
+    <form onsubmit="return false;">
+        <input type="email"
+               placeholder="Enter email">
+
+        <input type="password"
+               placeholder="Enter password">
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h2>Responsiveness Testing</h2>
+
+    <div class="large-box">
+        This element is intentionally too wide.
+    </div>
+
+    <script>
+        console.error("Intentional JavaScript error");
+
+        undefinedFunction();
+    </script>
+
+</body>
+</html>

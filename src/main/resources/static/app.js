@@ -14,13 +14,20 @@ function showView(name){
   $('#page-title').textContent=({overview:'Overview',tests:'Test cases',bugs:'Bug reports',assistant:'AI assistant'})[name];
   if(name==='overview') refreshDashboard(); if(name==='tests') refreshTests(); if(name==='bugs') refreshBugs();
 }
-$$('.nav').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$$('.nav[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
 $('#show-test-form').addEventListener('click',()=>$('#test-form').classList.toggle('hidden'));
 $('#show-bug-form').addEventListener('click',()=>$('#bug-form').classList.toggle('hidden'));
 $$('[data-cancel]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.cancel).classList.add('hidden')));
 function pill(v){return `<span class="pill ${esc(v)}">${esc((v||'').replaceAll('_',' '))}</span>`;}
+async function refreshScanHistory(){
+ try {const rows=await api('/scan/history');const loaded=rows.filter(x=>x.status==='LOADED');
+ $('#scan-summary').textContent=`${new Set(loaded.map(x=>x.url)).size} unique page URLs loaded · ${rows.length} scan attempts · ${rows.reduce((n,x)=>n+x.findingCount,0)} reported findings`;
+ $('#scan-history').innerHTML=rows.length?`<table><thead><tr><th>WEBSITE</th><th>DATE</th><th>STATUS</th><th>FINDINGS</th><th>REPORT</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.title||x.url)}</b><br><small>${esc(x.url)}</small></td><td>${esc(new Date(x.scannedAt).toLocaleString())}</td><td>${esc(x.status)}</td><td>${x.findingCount}</td><td><a href="/automated-testing.html?history=${Number(x.id)}">View report</a></td></tr>`).join('')}</tbody></table>`:'No saved scans yet. Run a website scan to begin.';
+ }catch(e){$('#scan-summary').textContent='Unable to load scan history: '+e.message;}
+}
 async function refreshDashboard(){
+ refreshScanHistory();
  try{
   const d=await api('/dashboard'); for(const k of ['totalTests','passedTests','failedTests','openBugs']) $('#'+k).textContent=d[k]??0;
   const tests=await api('/tests');
